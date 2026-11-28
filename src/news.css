@@ -1,0 +1,5 @@
+.h3 { -fx-font-size: 1.3em; }
+.h4 { -fx-font-size: 1.1em; -fx-font-weight: bold; }
+.bold { -fx-font-weight: bold; }
+.text-muted { -fx-text-fill: gray; }
+.font-monospace { -fx-font-family: monospace; }

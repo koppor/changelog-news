@@ -1,0 +1,33 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  changelog:
+    name: Lint CHANGELOG (heylogs)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jbangdev/jbang-action@v0.141.0
+        with:
+          trust: https://github.com/nbbrd/jbang-catalog/
+          script: heylogs@nbbrd
+          scriptargs: check -v semver CHANGELOG.md
+
+  test:
+    name: Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: jbangdev/setup-jbang@main
+      - run: jbang test/RunTests.java
+
+  typos:
+    name: Spell check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: crate-ci/typos@276087d9a4f06398b3e04825487805e2d7375888 # v1.52.2

@@ -1,0 +1,8 @@
+{
+  "aliases": {
+    "changelog-news": {
+      "script-ref": "src/ChangelogNews.java",
+      "description": "Shows the CHANGELOG.md entries that are new in this checkout since the last run, grouped by who wrote them"
+    }
+  }
+}

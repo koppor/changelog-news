@@ -1,0 +1,43 @@
+# changelog-news
+
+What's new in this checkout since I last looked?
+
+After a `git pull`, `changelog-news` shows the entries of `CHANGELOG.md` you have not seen yet, grouped by who wrote them: changes by others first, then your own.
+It is made to sit between pulling and starting the freshly pulled program.
+
+![The window: changes by Alice, then changes by me](docs/window.png)
+
+## Usage
+
+Run it in a git checkout whose `CHANGELOG.md` follows [Keep a Changelog](https://keepachangelog.com):
+
+```bash
+jbang changelog-news@koppor/changelog-news            # a window
+jbang changelog-news@koppor/changelog-news --stdout   # plain text instead
+```
+
+jbang asks once whether to trust the catalog.
+
+- **Continue** (or closing the window) exits with 0, **Cancel** exits with 1, so a script can stop there:
+
+  ```bash
+  git pull && jbang changelog-news@koppor/changelog-news && ./gradlew run
+  ```
+
+- The first run in a checkout only records the current changelog and shows nothing.
+- A failure (no git, no changelog) is reported and exits with 0: the news never block the program you want to start.
+- Without a display, the news are printed as with `--stdout`.
+
+## How it works
+
+- **What is new** is decided by the entries shown before, not by a commit range. They are kept in `whats-new-announced.tsv` inside the checkout's git directory, so nothing is shown twice and nothing is missed. An entry is known by its text: a release that moves entries from *Unreleased* into its own section does not make them news again.
+- **Who wrote an entry** is the author of the commit that first added it. A later rewording or link fix by someone else keeps the original author. Entries first committed under the checkout's `user.email` are yours.
+
+## Development
+
+The tool is a [JBang](https://www.jbang.dev/) script, `src/ChangelogNews.java`, with its classes next to it; there is no build file.
+
+```bash
+jbang src/ChangelogNews.java --stdout   # run from the sources
+jbang test/RunTests.java                # run the tests
+```
