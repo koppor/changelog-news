@@ -12,4 +12,8 @@ Changes collect under *Unreleased* until the next morning's automatic release tu
 
 - Initial version: a window (or, with `--stdout`, plain text) listing the `CHANGELOG.md` entries that are new in the checkout since the last run, grouped into changes by others and changes by me.
 
+### Changed
+
+- The window has a modern look (AtlantaFX Primer theme, following the desktop's light or dark mode) with a slim scrollbar.
+
 [Unreleased]: https://github.com/koppor/changelog-news/commits/main

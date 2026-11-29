@@ -1,6 +1,7 @@
 ///usr/bin/env jbang "$0" "$@" ; exit $?
 //JAVA 25
 //DEPS org.openjfx:javafx-controls:27.0.1.1
+//DEPS io.github.mkpaz:atlantafx-base:2.1.0
 // JavaFX loads its native libraries through System.load, which Java 25 flags (JEP 472). jbang puts JavaFX on the
 // module path, so the caller is the `javafx.graphics` module. Without this, every run prints four WARNING lines.
 //RUNTIME_OPTIONS --enable-native-access=javafx.graphics

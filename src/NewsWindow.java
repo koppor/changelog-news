@@ -2,7 +2,12 @@ package io.github.koppor.changelognews;
 
 import java.util.List;
 
+import atlantafx.base.theme.PrimerDark;
+import atlantafx.base.theme.PrimerLight;
+
 import javafx.application.Application;
+import javafx.application.ColorScheme;
+import javafx.application.Platform;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -34,8 +39,13 @@ public final class NewsWindow extends Application {
 
     @Override
     public void start(Stage stage) {
+        // Follows the desktop's light or dark mode.
+        Application.setUserAgentStylesheet(Platform.getPreferences().getColorScheme() == ColorScheme.DARK
+                ? new PrimerDark().getUserAgentStylesheet()
+                : new PrimerLight().getUserAgentStylesheet());
         Button proceed = new Button("Continue");
         proceed.setDefaultButton(true);
+        proceed.getStyleClass().add("accent");
         proceed.setOnAction(_ -> stage.close());
         Button cancel = new Button("Cancel");
         cancel.setCancelButton(true);
@@ -45,7 +55,8 @@ public final class NewsWindow extends Application {
         });
         HBox buttons = new HBox(8, cancel, proceed);
         buttons.setAlignment(Pos.CENTER_RIGHT);
-        buttons.setPadding(new Insets(8, 16, 12, 16));
+        buttons.setPadding(new Insets(12, 16, 12, 16));
+        buttons.getStyleClass().add("button-bar");
         BorderPane root = new BorderPane(new NewsView(news, url -> getHostServices().showDocument(url)));
         root.setBottom(buttons);
         Scene scene = new Scene(root, 900, 650);
