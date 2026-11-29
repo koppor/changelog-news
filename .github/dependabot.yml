@@ -4,6 +4,8 @@ version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
+    # Like every change, bumps go through experimental and the daily release.
+    target-branch: experimental
     schedule:
       interval: weekly
     commit-message:

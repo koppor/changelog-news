@@ -2,8 +2,13 @@ name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, experimental]
   pull_request:
+
+# A newer push to the same branch or PR supersedes the running check.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   changelog:
@@ -11,18 +16,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: jbangdev/jbang-action@v0.141.0
-        with:
-          trust: https://github.com/nbbrd/jbang-catalog/
-          script: heylogs@nbbrd
-          scriptargs: check -v semver CHANGELOG.md
+      - uses: jbangdev/setup-jbang@v0.1.1
+      # Rules come from heylogs.properties (CalVer).
+      - run: |
+          jbang trust add https://github.com/nbbrd/
+          jbang heylogs@nbbrd check --format=github-actions CHANGELOG.md
 
   test:
     name: Tests
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - uses: jbangdev/setup-jbang@main
+      - uses: jbangdev/setup-jbang@v0.1.1
       - run: jbang test/RunTests.java
 
   typos:

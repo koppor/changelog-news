@@ -1,0 +1,29 @@
+name: Dependabot auto-merge
+
+# Merges a Dependabot PR once CI passed on its head commit. Done here instead
+# of `gh pr merge --auto`: that needs required status checks, which would also
+# block the direct pushes to experimental.
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  merge:
+    runs-on: ubuntu-latest
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.actor.login == 'dependabot[bot]' &&
+      github.event.workflow_run.pull_requests[0]
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.workflow_run.pull_requests[0].number }}
+          SHA: ${{ github.event.workflow_run.head_sha }}
+        # --match-head-commit: a newer push to the PR waits for its own green run.
+        run: gh pr merge "$PR" -R "$GITHUB_REPOSITORY" --merge --delete-branch --match-head-commit "$SHA"
