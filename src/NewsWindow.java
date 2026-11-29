@@ -2,9 +2,6 @@ package io.github.koppor.changelognews;
 
 import java.util.List;
 
-import atlantafx.base.theme.PrimerDark;
-import atlantafx.base.theme.PrimerLight;
-
 import javafx.application.Application;
 import javafx.application.ColorScheme;
 import javafx.application.Platform;
@@ -39,13 +36,8 @@ public final class NewsWindow extends Application {
 
     @Override
     public void start(Stage stage) {
-        // Follows the desktop's light or dark mode.
-        Application.setUserAgentStylesheet(Platform.getPreferences().getColorScheme() == ColorScheme.DARK
-                ? new PrimerDark().getUserAgentStylesheet()
-                : new PrimerLight().getUserAgentStylesheet());
         Button proceed = new Button("Continue");
         proceed.setDefaultButton(true);
-        proceed.getStyleClass().add("accent");
         proceed.setOnAction(_ -> stage.close());
         Button cancel = new Button("Cancel");
         cancel.setCancelButton(true);
@@ -56,11 +48,15 @@ public final class NewsWindow extends Application {
         HBox buttons = new HBox(8, cancel, proceed);
         buttons.setAlignment(Pos.CENTER_RIGHT);
         buttons.setPadding(new Insets(12, 16, 12, 16));
-        buttons.getStyleClass().add("button-bar");
+        buttons.getStyleClass().add("actions");
         BorderPane root = new BorderPane(new NewsView(news, url -> getHostServices().showDocument(url)));
         root.setBottom(buttons);
         Scene scene = new Scene(root, 900, 650);
         scene.getStylesheets().add(NewsWindow.class.getResource("/news.css").toExternalForm());
+        // Follows the desktop's light or dark mode.
+        if (Platform.getPreferences().getColorScheme() == ColorScheme.DARK) {
+            root.getStyleClass().add("dark");
+        }
         stage.setTitle(title);
         stage.setScene(scene);
         // This window is a gate: the calling script waits for it, so a window that opens behind the others reads

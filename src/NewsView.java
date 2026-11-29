@@ -12,7 +12,7 @@ import javafx.scene.text.TextFlow;
 /// The news as a scrollable page: a title per contributor group, the release section and the heading of each
 /// entry, then the entry itself with links opening through `openUrl`.
 ///
-/// Styled through the `title-3`, `title-4` and `text-muted` classes of the AtlantaFX theme.
+/// Styled through the `h3`, `h4` and `text-muted` classes of `news.css`.
 final class NewsView extends ScrollPane {
 
     private static final Insets PAGE_PADDING = new Insets(16);
@@ -36,14 +36,14 @@ final class NewsView extends ScrollPane {
     }
 
     private void addGroup(Contributor contributor, List<AttributedEntry> entries) {
-        addTitle(News.groupTitle(contributor), GROUP_GAP, "title-3");
+        addTitle(News.groupTitle(contributor), GROUP_GAP, "h3");
         String section = "";
         String heading = "";
         for (AttributedEntry item : entries) {
             if (!item.entry().section().equals(section)) {
                 section = item.entry().section();
                 heading = "";
-                addTitle(section, SECTION_GAP, "title-4");
+                addTitle(section, SECTION_GAP, "h4");
             }
             if (!item.entry().heading().equals(heading)) {
                 heading = item.entry().heading();

@@ -14,6 +14,6 @@ Changes collect under *Unreleased* until the next morning's automatic release tu
 
 ### Changed
 
-- The window has a modern look (AtlantaFX Primer theme, following the desktop's light or dark mode) with a slim scrollbar.
+- The window has a modern look with a slim scrollbar, following the desktop's light or dark mode.
 
 [Unreleased]: https://github.com/koppor/changelog-news/commits/main
