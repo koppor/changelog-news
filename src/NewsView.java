@@ -12,7 +12,7 @@ import javafx.scene.text.TextFlow;
 /// The news as a scrollable page: a title per contributor group, the release section and the heading of each
 /// entry, then the entry itself with links opening through `openUrl`.
 ///
-/// Styled through the `h3`, `h4`, `bold` and `text-muted` classes of `news.css`.
+/// Styled through the `h3`, `h4` and `text-muted` classes of `news.css`.
 final class NewsView extends ScrollPane {
 
     private static final Insets PAGE_PADDING = new Insets(16);
@@ -30,10 +30,13 @@ final class NewsView extends ScrollPane {
         news.grouped().forEach(this::addGroup);
         setContent(page);
         setFitToWidth(true);
+        setHbarPolicy(ScrollBarPolicy.NEVER);
+        // No frame around the page: the window is the frame.
+        getStyleClass().add("edge-to-edge");
     }
 
     private void addGroup(Contributor contributor, List<AttributedEntry> entries) {
-        addTitle(News.groupTitle(contributor), GROUP_GAP, "h3", "bold");
+        addTitle(News.groupTitle(contributor), GROUP_GAP, "h3");
         String section = "";
         String heading = "";
         for (AttributedEntry item : entries) {

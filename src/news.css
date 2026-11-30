@@ -1,5 +1,41 @@
-.h3 { -fx-font-size: 1.3em; }
-.h4 { -fx-font-size: 1.1em; -fx-font-weight: bold; }
+/* Modena, the JavaFX default theme, derives its colors from a few variables: setting them restyles every control. */
+.root {
+    -fx-accent: #0969da;
+    -fx-focus-color: #0969da;
+    -fx-faint-focus-color: #0969da22;
+    -fx-default-button: #0969da;
+    -fx-background: #f6f8fa;
+    -fx-control-inner-background: #ffffff;
+}
+.root.dark {
+    -fx-base: #2d333b;
+    -fx-background: #22272e;
+    -fx-control-inner-background: #1c2128;
+    -fx-accent: #4493f8;
+    -fx-default-button: #1f6feb;
+}
+
+/* The page: no frame, the window is the frame. */
+.scroll-pane, .scroll-pane > .viewport { -fx-background-color: -fx-control-inner-background; -fx-background-insets: 0; -fx-padding: 0; }
+
+/* A slim scrollbar: a rounded thumb, no track, no arrows. */
+.scroll-bar, .scroll-bar > .track, .scroll-bar > .track-background { -fx-background-color: transparent; -fx-border-color: transparent; }
+.scroll-bar:vertical { -fx-pref-width: 12; }
+.scroll-bar > .increment-button, .scroll-bar > .decrement-button,
+.scroll-bar > .increment-button > .increment-arrow, .scroll-bar > .decrement-button > .decrement-arrow { -fx-padding: 0; -fx-shape: null; }
+.scroll-bar > .thumb { -fx-background-color: derive(-fx-control-inner-background, -25%); -fx-background-insets: 2 3 2 3; -fx-background-radius: 4; }
+.scroll-bar > .thumb:hover, .scroll-bar > .thumb:pressed { -fx-background-color: derive(-fx-control-inner-background, -40%); }
+.dark .scroll-bar > .thumb { -fx-background-color: derive(-fx-control-inner-background, 40%); }
+
+/* Text nodes (the entries) have no style class and do not follow the theme's text color by themselves. */
+Text { -fx-fill: -fx-text-background-color; }
+.hyperlink { -fx-text-fill: -fx-accent; }
+
+.actions { -fx-background-color: -fx-background; -fx-border-color: derive(-fx-background, -10%) transparent transparent transparent; }
+
+.h3 { -fx-font-size: 1.5em; -fx-font-weight: bold; }
+.h4 { -fx-font-size: 1.2em; }
 .bold { -fx-font-weight: bold; }
-.text-muted { -fx-text-fill: gray; }
+.text-muted { -fx-text-fill: derive(-fx-text-background-color, 45%); }
+.dark .text-muted { -fx-text-fill: derive(-fx-text-background-color, -35%); }
 .font-monospace { -fx-font-family: monospace; }
