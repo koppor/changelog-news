@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Runs changelog-news (the command given as arguments) in a scratch checkout with one news entry, under Xvfb,
-# and closes the window with Escape (the Cancel button: Enter would follow the focused link). Fails unless it
+# and closes the window with Escape (the Cancel button; Enter would press the focused Continue). Fails unless it
 # exits cancelled, or on an exception on the console: a native image without enough reachability metadata starts fine and fails only when the window opens.
 # Used by CI on the native image, and with the tracing agent to regenerate the metadata (see README).
 set -euo pipefail

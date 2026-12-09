@@ -11,6 +11,7 @@ Changes collect under *Unreleased* until the next morning's automatic release tu
 ### Changed
 
 - The window switches between light and dark mode when the desktop does, also while it is open.
+- The window opens with *Continue* focused, so Enter continues instead of opening the first link.
 
 ## [2026-11-30] - 2026-11-30
 

@@ -60,6 +60,8 @@ public final class NewsWindow extends Application {
         stage.show();
         stage.toFront();
         stage.requestFocus();
+        // Otherwise the first link in the news has the focus, and Enter or Space would open it.
+        proceed.requestFocus();
         onShown.run();
     }
 }
