@@ -36,3 +36,18 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: crate-ci/typos@530a344fe896d73d3051f14d9985d10463c95fba # v1.53.0
+
+  native:
+    name: Native image
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: graalvm/setup-graalvm@v1
+        with:
+          java-version: '25'
+          distribution: graalvm-community
+      - uses: jbangdev/setup-jbang@v0.1.1
+      - run: sudo apt-get update && sudo apt-get install -y xvfb xdotool libgtk-3-0t64
+      - run: jbang export native -O changelog-news src/main/java/io/github/koppor/changelognews/ChangelogNews.java
+      # Opens the window: a native image lacking reachability metadata fails only there.
+      - run: src/test/native/smoke.sh "$PWD/changelog-news"

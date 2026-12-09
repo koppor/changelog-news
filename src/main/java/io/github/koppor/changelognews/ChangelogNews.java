@@ -4,6 +4,8 @@
 // JavaFX loads its native libraries through System.load, which Java 25 flags (JEP 472). jbang puts JavaFX on the
 // module path, so the caller is the `javafx.graphics` module. Without this, every run prints four WARNING lines.
 //RUNTIME_OPTIONS --enable-native-access=javafx.graphics
+// In a native image JavaFX is on the class path (see src/test/native/trace.sh), so the caller is the unnamed module.
+//NATIVE_OPTIONS --enable-native-access=ALL-UNNAMED
 //SOURCES AnnouncedEntries.java
 //SOURCES AttributedEntry.java
 //SOURCES ChangelogEntry.java

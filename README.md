@@ -42,3 +42,13 @@ The sources follow the Maven layout (`src/main/java`, `src/main/resources`, `src
 jbang src/main/java/io/github/koppor/changelognews/ChangelogNews.java --stdout   # run from the sources
 jbang src/test/java/RunTests.java                                                # run the tests
 ```
+
+CI also builds a GraalVM native image and opens its window under Xvfb (`src/test/native/smoke.sh`).
+When that fails after a change, regenerate the reachability metadata with GraalVM as `JAVA_HOME`
+(needs `xvfb-run` and `xdotool`):
+
+```bash
+src/test/native/trace.sh
+GRAALVM_HOME=$JAVA_HOME jbang export native -O changelog-news src/main/java/io/github/koppor/changelognews/ChangelogNews.java
+src/test/native/smoke.sh "$PWD/changelog-news"
+```
