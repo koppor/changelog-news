@@ -28,7 +28,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: jbangdev/setup-jbang@v0.1.1
-      - run: jbang test/RunTests.java
+      - run: jbang src/test/java/RunTests.java
 
   typos:
     name: Spell check

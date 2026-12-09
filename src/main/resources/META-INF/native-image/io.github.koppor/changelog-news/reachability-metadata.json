@@ -1,0 +1,5 @@
+{
+  "resources": [
+    { "glob": "io/github/koppor/changelognews/news.css" }
+  ]
+}

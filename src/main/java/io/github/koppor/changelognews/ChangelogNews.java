@@ -15,7 +15,8 @@
 //SOURCES News.java
 //SOURCES NewsView.java
 //SOURCES NewsWindow.java
-//FILES news.css
+//FILES io/github/koppor/changelognews/news.css=../../../../../resources/io/github/koppor/changelognews/news.css
+//FILES META-INF/native-image/io.github.koppor/changelog-news/reachability-metadata.json=../../../../../resources/META-INF/native-image/io.github.koppor/changelog-news/reachability-metadata.json
 
 package io.github.koppor.changelognews;
 

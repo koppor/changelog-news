@@ -35,9 +35,10 @@ jbang asks once whether to trust the catalog.
 
 ## Development
 
-The tool is a [JBang](https://www.jbang.dev/) script, `src/ChangelogNews.java`, with its classes next to it; there is no build file.
+The tool is a [JBang](https://www.jbang.dev/) script, `src/main/java/io/github/koppor/changelognews/ChangelogNews.java`, with its classes next to it; there is no build file.
+The sources follow the Maven layout (`src/main/java`, `src/main/resources`, `src/test/java`); the GraalVM reachability metadata is in `src/main/resources/META-INF/native-image`.
 
 ```bash
-jbang src/ChangelogNews.java --stdout   # run from the sources
-jbang test/RunTests.java                # run the tests
+jbang src/main/java/io/github/koppor/changelognews/ChangelogNews.java --stdout   # run from the sources
+jbang src/test/java/RunTests.java                                                # run the tests
 ```

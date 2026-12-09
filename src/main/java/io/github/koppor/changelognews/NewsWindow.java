@@ -3,8 +3,6 @@ package io.github.koppor.changelognews;
 import java.util.List;
 
 import javafx.application.Application;
-import javafx.application.ColorScheme;
-import javafx.application.Platform;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Scene;
@@ -52,11 +50,7 @@ public final class NewsWindow extends Application {
         BorderPane root = new BorderPane(new NewsView(news, url -> getHostServices().showDocument(url)));
         root.setBottom(buttons);
         Scene scene = new Scene(root, 900, 650);
-        scene.getStylesheets().add(NewsWindow.class.getResource("/news.css").toExternalForm());
-        // Follows the desktop's light or dark mode.
-        if (Platform.getPreferences().getColorScheme() == ColorScheme.DARK) {
-            root.getStyleClass().add("dark");
-        }
+        scene.getStylesheets().add(NewsWindow.class.getResource("news.css").toExternalForm());
         stage.setTitle(title);
         stage.setScene(scene);
         // This window is a gate: the calling script waits for it, so a window that opens behind the others reads

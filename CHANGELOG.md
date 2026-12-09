@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Versions are release dates ([CalVer](https://calver.org/), `YYYY-MM-DD`), tagged `v<date>` on GitHub.
 Changes collect under *Unreleased* until the next morning's automatic release turns them into that day's version.
 
+## [Unreleased]
+
+### Changed
+
+- The window switches between light and dark mode when the desktop does, also while it is open.
+
 ## [2026-11-30] - 2026-11-30
 
 ### Added
@@ -16,4 +22,5 @@ Changes collect under *Unreleased* until the next morning's automatic release tu
 
 - The window has a modern look with a slim scrollbar, following the desktop's light or dark mode.
 
+[Unreleased]: https://github.com/koppor/changelog-news/compare/v2026-11-30...main
 [2026-11-30]: https://github.com/koppor/changelog-news/commits/v2026-11-30
