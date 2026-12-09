@@ -15,8 +15,8 @@ jobs:
     name: Lint CHANGELOG (heylogs)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: jbangdev/setup-jbang@v0.1.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: jbangdev/setup-jbang@2b1b465a7b75f4222b81426f23a01e013aa7b95c # v0.1.1
       # Rules come from heylogs.properties (CalVer).
       - run: |
           jbang trust add https://github.com/nbbrd/
@@ -26,28 +26,30 @@ jobs:
     name: Tests
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: jbangdev/setup-jbang@v0.1.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: jbangdev/setup-jbang@2b1b465a7b75f4222b81426f23a01e013aa7b95c # v0.1.1
       - run: jbang src/test/java/RunTests.java
 
   typos:
     name: Spell check
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: crate-ci/typos@530a344fe896d73d3051f14d9985d10463c95fba # v1.53.0
 
   native:
     name: Native image
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
-      - uses: graalvm/setup-graalvm@v1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: graalvm/setup-graalvm@aa9f8f0403ea5923f3136e7d965d41f98c28ac37 # v1.6.11
         with:
           java-version: '25'
           distribution: graalvm-community
-      - uses: jbangdev/setup-jbang@v0.1.1
-      - run: sudo apt-get update && sudo apt-get install -y xvfb xdotool libgtk-3-0t64
+      - uses: jbangdev/setup-jbang@2b1b465a7b75f4222b81426f23a01e013aa7b95c # v0.1.1
+      - uses: awalsh128/cache-apt-pkgs-action@9b0ebd2696a96af6cadc7d8863f1facc97353a82 # v2.0.4
+        with:
+          packages: xvfb xdotool libgtk-3-0t64
       - run: jbang export native -O changelog-news src/main/java/io/github/koppor/changelognews/ChangelogNews.java
       # Opens the window: a native image lacking reachability metadata fails only there.
       - run: src/test/native/smoke.sh "$PWD/changelog-news"
