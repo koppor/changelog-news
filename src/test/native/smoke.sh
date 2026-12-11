@@ -4,6 +4,7 @@
 # exits cancelled, or on an exception on the console: a native image without enough reachability metadata starts fine and fails only when the window opens.
 # Used by CI on the native image, and with the tracing agent to regenerate the metadata (see README).
 set -euo pipefail
+icon=$(cd "$(dirname "$0")/../../.." && pwd)/docs/window.png
 repo=$(mktemp -d)
 log=$(mktemp)
 trap 'rm -rf "$repo" "$log"' EXIT
@@ -27,9 +28,9 @@ xvfb-run -a bash -c '
     done
     [ -n "${win:-}" ] && { sleep 2; xdotool windowfocus "$win"; sleep 1; xdotool key Escape; }
     wait $app
-' "$repo" "$@" > "$log" 2>&1 || status=$?
+' "$repo" "$@" --icon "$icon" > "$log" 2>&1 || status=$?
 cat "$log"
-if [ "$status" -ne 1 ] || ! grep -q "What's new: cancelled." "$log" || grep -q -e Exception -e 'No toolkit' "$log"; then
+if [ "$status" -ne 1 ] || ! grep -q "What's new: cancelled." "$log" || grep -q -e Exception -e 'No toolkit' -e 'cannot load the icon' "$log"; then
     echo "smoke test failed (exit $status)" >&2
     exit 1
 fi

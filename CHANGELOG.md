@@ -8,6 +8,10 @@ Changes collect under *Unreleased* until the next morning's automatic release tu
 
 ## [Unreleased]
 
+### Added
+
+- `--icon <file>` shows the icon of the program that is about to start in the window and the taskbar.
+
 ### Changed
 
 - The window switches between light and dark mode when the desktop does, also while it is open.

@@ -14,6 +14,7 @@ Run it in a git checkout whose `CHANGELOG.md` follows [Keep a Changelog](https:/
 ```bash
 jbang changelog-news@koppor/changelog-news            # a window
 jbang changelog-news@koppor/changelog-news --stdout   # plain text instead
+jbang changelog-news@koppor/changelog-news --icon app.png   # a window with the icon of your program
 ```
 
 jbang asks once whether to trust the catalog.

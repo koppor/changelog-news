@@ -39,6 +39,7 @@ import java.util.stream.Collectors;
 /// Shows the `CHANGELOG.md` entries at `HEAD` that were not announced yet, grouped by who wrote them, and
 /// announces everything at `HEAD`. Made to run between `git pull` and starting the freshly pulled program:
 /// "Continue" (or closing the window) exits 0, "Cancel" exits 1. `--stdout` prints instead of opening a window.
+/// `--icon <file>` gives the window the icon of that program.
 /// The first run in a checkout only records the changelog.
 ///
 /// The news never block the caller: a failure is reported and exits 0, and the news stay unannounced for the
@@ -50,6 +51,7 @@ public final class ChangelogNews {
 
     private static final String CHANGELOG = "CHANGELOG.md";
     private static final String STDOUT_FLAG = "--stdout";
+    private static final String ICON_OPTION = "--icon";
     private static final String ENTRY_PREFIX = "- ";
     private static final int CANCELLED = 1;
 
@@ -57,8 +59,13 @@ public final class ChangelogNews {
     }
 
     public static void main(String[] args) throws InterruptedException {
+        List<String> options = List.of(args);
+        int icon = options.indexOf(ICON_OPTION) + 1;
+        if (icon > 0 && icon < options.size()) {
+            NewsWindow.useIcon(options.get(icon));
+        }
         try {
-            if (run(new Git(Path.of("").toAbsolutePath()), List.of(args).contains(STDOUT_FLAG)) == NewsWindow.Answer.CANCEL) {
+            if (run(new Git(Path.of("").toAbsolutePath()), options.contains(STDOUT_FLAG)) == NewsWindow.Answer.CANCEL) {
                 System.out.println("What's new: cancelled.");
                 System.exit(CANCELLED);
             }
