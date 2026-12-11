@@ -42,10 +42,10 @@ public final class NewsWindow extends Application {
 
     @Override
     public void start(Stage stage) {
-        Button proceed = new Button("Continue");
+        Button proceed = new Button(Message.CONTINUE.format());
         proceed.setDefaultButton(true);
         proceed.setOnAction(_ -> stage.close());
-        Button cancel = new Button("Cancel");
+        Button cancel = new Button(Message.CANCEL.format());
         cancel.setCancelButton(true);
         cancel.setOnAction(_ -> {
             answer = Answer.CANCEL;
@@ -65,7 +65,7 @@ public final class NewsWindow extends Application {
             // `File` and `Image` report a bad path without throwing: an exception here would exit 1, which means "Cancel".
             Image icon = new Image(new File(iconFile).toURI().toString());
             if (icon.isError()) {
-                System.err.println(ChangelogNews.message("cannotLoadIcon", iconFile, icon.getException().getMessage()));
+                System.err.println(Message.CANNOT_LOAD_ICON.format(iconFile, icon.getException().getMessage()));
             } else {
                 stage.getIcons().add(icon);
             }

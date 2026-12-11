@@ -15,6 +15,7 @@
 //SOURCES EntryOrigins.java
 //SOURCES Git.java
 //SOURCES InlineMarkdown.java
+//SOURCES Message.java
 //SOURCES News.java
 //SOURCES NewsView.java
 //SOURCES NewsWindow.java
@@ -27,13 +28,11 @@ package io.github.koppor.changelognews;
 import java.awt.GraphicsEnvironment;
 import java.io.IOException;
 import java.nio.file.Path;
-import java.text.MessageFormat;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import java.util.ResourceBundle;
 import java.util.SequencedMap;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -64,7 +63,6 @@ public final class ChangelogNews implements Command<CommandInvocation> {
     private static final String CHANGELOG = "CHANGELOG.md";
     private static final String ENTRY_PREFIX = "- ";
     private static final int CANCELLED = 1;
-    private static final ResourceBundle MESSAGES = ResourceBundle.getBundle("io.github.koppor.changelognews.messages");
 
     @Option(hasValue = false, description = "Print the news instead of opening a window")
     private boolean stdout;
@@ -84,11 +82,11 @@ public final class ChangelogNews implements Command<CommandInvocation> {
         }
         try {
             if (run(new Git(Path.of("").toAbsolutePath()), stdout) == NewsWindow.Answer.CANCEL) {
-                IO.println(message("cancelled"));
+                IO.println(Message.CANCELLED.format());
                 System.exit(CANCELLED);
             }
         } catch (IOException e) {
-            System.err.println(message("unavailable", e.getMessage()));
+            System.err.println(Message.UNAVAILABLE.format(e.getMessage()));
         }
         return CommandResult.SUCCESS;
     }
@@ -102,7 +100,7 @@ public final class ChangelogNews implements Command<CommandInvocation> {
         Optional<Set<ChangelogEntry>> announcedSoFar = announced.read();
         if (announcedSoFar.isEmpty()) {
             announced.announce(entries);
-            IO.println(message("firstRun", entries.size(), CHANGELOG, head));
+            IO.println(Message.FIRST_RUN.format(entries.size(), CHANGELOG, head));
             return NewsWindow.Answer.CONTINUE;
         }
         // Without `--default`, an unset user.email is a failing command, not an empty answer.
@@ -110,7 +108,7 @@ public final class ChangelogNews implements Command<CommandInvocation> {
         News news = pending(entriesByLine, announcedSoFar.get(), changelog, origins);
         if (news.isEmpty()) {
             announced.announce(entries);
-            IO.println(message("nothingNew", CHANGELOG, head));
+            IO.println(Message.NOTHING_NEW.format(CHANGELOG, head));
             return NewsWindow.Answer.CONTINUE;
         }
         if (toStdout || GraphicsEnvironment.isHeadless()) {
@@ -118,9 +116,9 @@ public final class ChangelogNews implements Command<CommandInvocation> {
             announced.announce(entries);
             return NewsWindow.Answer.CONTINUE;
         }
-        IO.println(message("showing", news.size(), head));
+        IO.println(Message.SHOWING.format(news.size(), head));
         // Announced once the window is on screen: a failure before that keeps the news for the next run.
-        return NewsWindow.show(news, message("title", head), () -> remember(announced, entries));
+        return NewsWindow.show(news, Message.TITLE.format(head), () -> remember(announced, entries));
     }
 
     /// The entries not among `announced`, each with who first added it. An entry listed in two sections (a merge
@@ -140,16 +138,11 @@ public final class ChangelogNews implements Command<CommandInvocation> {
         return new News(items);
     }
 
-    /// The text of `key` in `messages.properties`, filled with `arguments`.
-    static String message(String key, Object... arguments) {
-        return MessageFormat.format(MESSAGES.getString(key), arguments);
-    }
-
     private static void remember(AnnouncedEntries announced, List<ChangelogEntry> entries) {
         try {
             announced.announce(entries);
         } catch (IOException e) {
-            System.err.println(message("cannotRemember", e.getMessage()));
+            System.err.println(Message.CANNOT_REMEMBER.format(e.getMessage()));
         }
     }
 }
