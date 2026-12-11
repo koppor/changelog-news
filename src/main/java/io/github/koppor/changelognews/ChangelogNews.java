@@ -1,6 +1,7 @@
 ///usr/bin/env jbang "$0" "$@" ; exit $?
 //JAVA 25
 //DEPS org.openjfx:javafx-controls:27.0.1.1
+//DEPS org.aesh:aesh:3.19.4
 // JavaFX loads its native libraries through System.load, which Java 25 flags (JEP 472). jbang puts JavaFX on the
 // module path, so the caller is the `javafx.graphics` module. Without this, every run prints four WARNING lines.
 //RUNTIME_OPTIONS --enable-native-access=javafx.graphics
@@ -14,9 +15,11 @@
 //SOURCES EntryOrigins.java
 //SOURCES Git.java
 //SOURCES InlineMarkdown.java
+//SOURCES Message.java
 //SOURCES News.java
 //SOURCES NewsView.java
 //SOURCES NewsWindow.java
+//FILES io/github/koppor/changelognews/messages.properties=../../../../../resources/io/github/koppor/changelognews/messages.properties
 //FILES io/github/koppor/changelognews/news.css=../../../../../resources/io/github/koppor/changelognews/news.css
 //FILES META-INF/native-image/io.github.koppor/changelog-news/reachability-metadata.json=../../../../../resources/META-INF/native-image/io.github.koppor/changelog-news/reachability-metadata.json
 
@@ -34,12 +37,18 @@ import java.util.SequencedMap;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+import org.aesh.AeshRuntimeRunner;
+import org.aesh.command.Command;
+import org.aesh.command.CommandDefinition;
+import org.aesh.command.CommandResult;
+import org.aesh.command.invocation.CommandInvocation;
+import org.aesh.command.option.Option;
+
 /// "What's new in this checkout since I last looked", personalized.
 ///
 /// Shows the `CHANGELOG.md` entries at `HEAD` that were not announced yet, grouped by who wrote them, and
 /// announces everything at `HEAD`. Made to run between `git pull` and starting the freshly pulled program:
-/// "Continue" (or closing the window) exits 0, "Cancel" exits 1. `--stdout` prints instead of opening a window.
-/// `--icon <file>` gives the window the icon of that program.
+/// "Continue" (or closing the window) exits 0, "Cancel" exits 1. The options are in `--help`.
 /// The first run in a checkout only records the changelog.
 ///
 /// The news never block the caller: a failure is reported and exits 0, and the news stay unannounced for the
@@ -47,31 +56,39 @@ import java.util.stream.Collectors;
 ///
 /// The terminal always says what happened: the caller waits for as long as the window is open, so a window
 /// that opened behind another one, or a run with nothing new, is otherwise indistinguishable from a hang.
-public final class ChangelogNews {
+@CommandDefinition(name = "changelog-news", generateHelp = true,
+        description = "Shows the CHANGELOG.md entries that are new in this checkout since the last run")
+public final class ChangelogNews implements Command<CommandInvocation> {
 
     private static final String CHANGELOG = "CHANGELOG.md";
-    private static final String STDOUT_FLAG = "--stdout";
-    private static final String ICON_OPTION = "--icon";
     private static final String ENTRY_PREFIX = "- ";
     private static final int CANCELLED = 1;
 
-    private ChangelogNews() {
+    @Option(hasValue = false, description = "Print the news instead of opening a window")
+    private boolean stdout;
+
+    @Option(argument = "file", description = "Show the icon of the program that is about to start in the window and the taskbar")
+    private String icon;
+
+    public static void main(String[] args) {
+        // The result is ignored: a usage error (exit 2) would otherwise stop the program the caller is about to start.
+        AeshRuntimeRunner.builder().command(ChangelogNews.class).args(args).execute();
     }
 
-    public static void main(String[] args) throws InterruptedException {
-        List<String> options = List.of(args);
-        int icon = options.indexOf(ICON_OPTION) + 1;
-        if (icon > 0 && icon < options.size()) {
-            NewsWindow.useIcon(options.get(icon));
+    @Override
+    public CommandResult execute(CommandInvocation invocation) throws InterruptedException {
+        if (icon != null) {
+            NewsWindow.useIcon(icon);
         }
         try {
-            if (run(new Git(Path.of("").toAbsolutePath()), options.contains(STDOUT_FLAG)) == NewsWindow.Answer.CANCEL) {
-                System.out.println("What's new: cancelled.");
+            if (run(new Git(Path.of("").toAbsolutePath()), stdout) == NewsWindow.Answer.CANCEL) {
+                IO.println(Message.CANCELLED.format());
                 System.exit(CANCELLED);
             }
         } catch (IOException e) {
-            System.err.println("What's new is unavailable: " + e.getMessage());
+            System.err.println(Message.UNAVAILABLE.format(e.getMessage()));
         }
+        return CommandResult.SUCCESS;
     }
 
     static NewsWindow.Answer run(Git git, boolean toStdout) throws IOException, InterruptedException {
@@ -83,7 +100,7 @@ public final class ChangelogNews {
         Optional<Set<ChangelogEntry>> announcedSoFar = announced.read();
         if (announcedSoFar.isEmpty()) {
             announced.announce(entries);
-            System.out.println("What's new: first run, recorded the " + entries.size() + " entries of " + CHANGELOG + " at " + head + ". News show from the next run on.");
+            IO.println(Message.FIRST_RUN.format(entries.size(), CHANGELOG, head));
             return NewsWindow.Answer.CONTINUE;
         }
         // Without `--default`, an unset user.email is a failing command, not an empty answer.
@@ -91,17 +108,17 @@ public final class ChangelogNews {
         News news = pending(entriesByLine, announcedSoFar.get(), changelog, origins);
         if (news.isEmpty()) {
             announced.announce(entries);
-            System.out.println("What's new: nothing new in " + CHANGELOG + " at " + head + ".");
+            IO.println(Message.NOTHING_NEW.format(CHANGELOG, head));
             return NewsWindow.Answer.CONTINUE;
         }
         if (toStdout || GraphicsEnvironment.isHeadless()) {
-            System.out.println(news.asPlainText());
+            IO.println(news.asPlainText());
             announced.announce(entries);
             return NewsWindow.Answer.CONTINUE;
         }
-        System.out.println("What's new: showing " + news.size() + (news.size() == 1 ? " change" : " changes") + " at " + head + ". Close the window to continue.");
+        IO.println(Message.SHOWING.format(news.size(), head));
         // Announced once the window is on screen: a failure before that keeps the news for the next run.
-        return NewsWindow.show(news, "What's new — " + head, () -> remember(announced, entries));
+        return NewsWindow.show(news, Message.TITLE.format(head), () -> remember(announced, entries));
     }
 
     /// The entries not among `announced`, each with who first added it. An entry listed in two sections (a merge
@@ -125,7 +142,7 @@ public final class ChangelogNews {
         try {
             announced.announce(entries);
         } catch (IOException e) {
-            System.err.println("What's new cannot remember the announced entries: " + e.getMessage());
+            System.err.println(Message.CANNOT_REMEMBER.format(e.getMessage()));
         }
     }
 }

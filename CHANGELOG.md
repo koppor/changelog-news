@@ -11,11 +11,16 @@ Changes collect under *Unreleased* until the next morning's automatic release tu
 ### Added
 
 - `--icon <file>` shows the icon of the program that is about to start in the window and the taskbar.
+- `--help` lists the options. An unknown option prints that list instead of the news, still exiting with 0.
 
 ### Changed
 
 - The window switches between light and dark mode when the desktop does, also while it is open.
 - The window opens with *Continue* focused, so Enter continues instead of opening the first link.
+
+### Fixed
+
+- The first run says "1 entry" instead of "1 entries".
 
 ## [2026-11-30] - 2026-11-30
 

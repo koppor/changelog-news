@@ -5,6 +5,7 @@
 //SOURCES io/github/koppor/changelognews/AnnouncedEntriesTest.java
 //SOURCES io/github/koppor/changelognews/ChangelogNewsTest.java
 //SOURCES io/github/koppor/changelognews/ChangelogParserTest.java
+//SOURCES io/github/koppor/changelognews/MessageTest.java
 //SOURCES io/github/koppor/changelognews/NewsTest.java
 
 import org.junit.platform.console.ConsoleLauncher;
