@@ -16,6 +16,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # JBang resolves dependencies into the local Maven repository; Maven Central answers bursts with HTTP 429.
+      # Keyed by the files holding //DEPS; a new key starts from the newest earlier cache.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.m2/repository
+          key: m2-${{ github.job }}-${{ hashFiles('src/main/java/io/github/koppor/changelognews/ChangelogNews.java', 'src/test/java/RunTests.java') }}
+          restore-keys: m2-${{ github.job }}-
       - uses: jbangdev/setup-jbang@2b1b465a7b75f4222b81426f23a01e013aa7b95c # v0.1.1
       # Rules come from heylogs.properties (CalVer).
       - run: |
@@ -27,6 +34,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.m2/repository
+          key: m2-${{ github.job }}-${{ hashFiles('src/main/java/io/github/koppor/changelognews/ChangelogNews.java', 'src/test/java/RunTests.java') }}
+          restore-keys: m2-${{ github.job }}-
       - uses: jbangdev/setup-jbang@2b1b465a7b75f4222b81426f23a01e013aa7b95c # v0.1.1
       - run: jbang src/test/java/RunTests.java
 
@@ -42,6 +54,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.m2/repository
+          key: m2-${{ github.job }}-${{ hashFiles('src/main/java/io/github/koppor/changelognews/ChangelogNews.java', 'src/test/java/RunTests.java') }}
+          restore-keys: m2-${{ github.job }}-
       - uses: graalvm/setup-graalvm@aa9f8f0403ea5923f3136e7d965d41f98c28ac37 # v1.6.11
         with:
           java-version: '25'
