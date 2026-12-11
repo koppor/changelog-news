@@ -5,7 +5,7 @@
 # native image then does not find.
 set -euo pipefail
 root=$(cd "$(dirname "$0")/../../.." && pwd)
-script="$root/src/main/java/io/github/koppor/changelognews/ChangelogNews.java"
+script="$root/src/main/java/Main.java"
 jbang build "$script" >/dev/null
 "$(dirname "$0")/smoke.sh" java \
     -agentlib:native-image-agent=config-output-dir="$root/src/main/resources/META-INF/native-image/io.github.koppor/changelog-news" \

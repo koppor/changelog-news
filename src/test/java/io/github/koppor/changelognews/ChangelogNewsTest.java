@@ -64,6 +64,13 @@ class ChangelogNewsTest {
         assertEquals("What's new: nothing new in CHANGELOG.md", firstWords(run(), 6));
     }
 
+    @Test
+    void countsUseSingularAndPlural() {
+        assertEquals("0 entries", ChangelogNews.count(0, "entry", "entries"));
+        assertEquals("1 entry", ChangelogNews.count(1, "entry", "entries"));
+        assertEquals("2 entries", ChangelogNews.count(2, "entry", "entries"));
+    }
+
     private void commit(String name, String email, String... changelog) throws IOException, InterruptedException {
         Files.write(repository.resolve("CHANGELOG.md"), List.of(changelog));
         git.lines("add", "CHANGELOG.md");

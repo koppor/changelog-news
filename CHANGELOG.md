@@ -18,6 +18,10 @@ Changes collect under *Unreleased* until the next morning's automatic release tu
 - The window switches between light and dark mode when the desktop does, also while it is open.
 - The window opens with *Continue* focused, so Enter continues instead of opening the first link.
 
+### Fixed
+
+- The first run says "1 entry" instead of "1 entries".
+
 ## [2026-11-30] - 2026-11-30
 
 ### Added
