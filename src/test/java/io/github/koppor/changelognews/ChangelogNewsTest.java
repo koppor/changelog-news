@@ -66,9 +66,8 @@ class ChangelogNewsTest {
 
     @Test
     void countsUseSingularAndPlural() {
-        assertEquals("0 entries", ChangelogNews.count(0, "entry", "entries"));
-        assertEquals("1 entry", ChangelogNews.count(1, "entry", "entries"));
-        assertEquals("2 entries", ChangelogNews.count(2, "entry", "entries"));
+        assertEquals("What's new: showing 1 change at abc. Close the window to continue.", ChangelogNews.message("showing", 1, "abc"));
+        assertEquals("What's new: showing 2 changes at abc. Close the window to continue.", ChangelogNews.message("showing", 2, "abc"));
     }
 
     private void commit(String name, String email, String... changelog) throws IOException, InterruptedException {

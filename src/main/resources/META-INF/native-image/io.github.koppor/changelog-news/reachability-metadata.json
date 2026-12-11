@@ -1154,6 +1154,15 @@
       "glob": "com/sun/javafx/tk/quantum/QuantumMessagesBundle_en_US.properties"
     },
     {
+      "glob": "io/github/koppor/changelognews/messages.properties"
+    },
+    {
+      "glob": "io/github/koppor/changelognews/messages_en.properties"
+    },
+    {
+      "glob": "io/github/koppor/changelognews/messages_en_US.properties"
+    },
+    {
       "glob": "io/github/koppor/changelognews/news.bss"
     },
     {
@@ -1197,6 +1206,9 @@
     },
     {
       "bundle": "com.sun.javafx.tk.quantum.QuantumMessagesBundle"
+    },
+    {
+      "bundle": "io.github.koppor.changelognews.messages"
     },
     {
       "bundle": "sun.util.logging.resources.logging"

@@ -1,7 +1,7 @@
 {
   "aliases": {
     "changelog-news": {
-      "script-ref": "src/main/java/Main.java",
+      "script-ref": "src/main/java/io/github/koppor/changelognews/ChangelogNews.java",
       "description": "Shows the CHANGELOG.md entries that are new in this checkout since the last run, grouped by who wrote them"
     }
   }

@@ -1,3 +1,27 @@
+///usr/bin/env jbang "$0" "$@" ; exit $?
+//JAVA 25
+//DEPS org.openjfx:javafx-controls:27.0.1.1
+//DEPS org.aesh:aesh:3.19.4
+// JavaFX loads its native libraries through System.load, which Java 25 flags (JEP 472). jbang puts JavaFX on the
+// module path, so the caller is the `javafx.graphics` module. Without this, every run prints four WARNING lines.
+//RUNTIME_OPTIONS --enable-native-access=javafx.graphics
+// In a native image JavaFX is on the class path (see src/test/native/trace.sh), so the caller is the unnamed module.
+//NATIVE_OPTIONS --enable-native-access=ALL-UNNAMED
+//SOURCES AnnouncedEntries.java
+//SOURCES AttributedEntry.java
+//SOURCES ChangelogEntry.java
+//SOURCES ChangelogParser.java
+//SOURCES Contributor.java
+//SOURCES EntryOrigins.java
+//SOURCES Git.java
+//SOURCES InlineMarkdown.java
+//SOURCES News.java
+//SOURCES NewsView.java
+//SOURCES NewsWindow.java
+//FILES io/github/koppor/changelognews/messages.properties=../../../../../resources/io/github/koppor/changelognews/messages.properties
+//FILES io/github/koppor/changelognews/news.css=../../../../../resources/io/github/koppor/changelognews/news.css
+//FILES META-INF/native-image/io.github.koppor/changelog-news/reachability-metadata.json=../../../../../resources/META-INF/native-image/io.github.koppor/changelog-news/reachability-metadata.json
+
 package io.github.koppor.changelognews;
 
 import java.awt.GraphicsEnvironment;
@@ -9,6 +33,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.ResourceBundle;
 import java.util.SequencedMap;
 import java.util.Set;
 import java.util.stream.Collectors;
@@ -39,6 +64,7 @@ public final class ChangelogNews implements Command<CommandInvocation> {
     private static final String CHANGELOG = "CHANGELOG.md";
     private static final String ENTRY_PREFIX = "- ";
     private static final int CANCELLED = 1;
+    private static final ResourceBundle MESSAGES = ResourceBundle.getBundle("io.github.koppor.changelognews.messages");
 
     @Option(hasValue = false, description = "Print the news instead of opening a window")
     private boolean stdout;
@@ -58,11 +84,11 @@ public final class ChangelogNews implements Command<CommandInvocation> {
         }
         try {
             if (run(new Git(Path.of("").toAbsolutePath()), stdout) == NewsWindow.Answer.CANCEL) {
-                IO.println("What's new: cancelled.");
+                IO.println(message("cancelled"));
                 System.exit(CANCELLED);
             }
         } catch (IOException e) {
-            System.err.println("What's new is unavailable: " + e.getMessage());
+            System.err.println(message("unavailable", e.getMessage()));
         }
         return CommandResult.SUCCESS;
     }
@@ -76,7 +102,7 @@ public final class ChangelogNews implements Command<CommandInvocation> {
         Optional<Set<ChangelogEntry>> announcedSoFar = announced.read();
         if (announcedSoFar.isEmpty()) {
             announced.announce(entries);
-            IO.println("What's new: first run, recorded the " + count(entries.size(), "entry", "entries") + " of " + CHANGELOG + " at " + head + ". News show from the next run on.");
+            IO.println(message("firstRun", entries.size(), CHANGELOG, head));
             return NewsWindow.Answer.CONTINUE;
         }
         // Without `--default`, an unset user.email is a failing command, not an empty answer.
@@ -84,7 +110,7 @@ public final class ChangelogNews implements Command<CommandInvocation> {
         News news = pending(entriesByLine, announcedSoFar.get(), changelog, origins);
         if (news.isEmpty()) {
             announced.announce(entries);
-            IO.println("What's new: nothing new in " + CHANGELOG + " at " + head + ".");
+            IO.println(message("nothingNew", CHANGELOG, head));
             return NewsWindow.Answer.CONTINUE;
         }
         if (toStdout || GraphicsEnvironment.isHeadless()) {
@@ -92,9 +118,9 @@ public final class ChangelogNews implements Command<CommandInvocation> {
             announced.announce(entries);
             return NewsWindow.Answer.CONTINUE;
         }
-        IO.println("What's new: showing " + count(news.size(), "change", "changes") + " at " + head + ". Close the window to continue.");
+        IO.println(message("showing", news.size(), head));
         // Announced once the window is on screen: a failure before that keeps the news for the next run.
-        return NewsWindow.show(news, "What's new — " + head, () -> remember(announced, entries));
+        return NewsWindow.show(news, message("title", head), () -> remember(announced, entries));
     }
 
     /// The entries not among `announced`, each with who first added it. An entry listed in two sections (a merge
@@ -114,16 +140,16 @@ public final class ChangelogNews implements Command<CommandInvocation> {
         return new News(items);
     }
 
-    /// `count` with the noun in singular or plural: "1 entry", "2 entries".
-    static String count(int count, String one, String other) {
-        return MessageFormat.format("{0,choice,0#{0} " + other + "|1#{0} " + one + "|1<{0} " + other + "}", count);
+    /// The text of `key` in `messages.properties`, filled with `arguments`.
+    static String message(String key, Object... arguments) {
+        return MessageFormat.format(MESSAGES.getString(key), arguments);
     }
 
     private static void remember(AnnouncedEntries announced, List<ChangelogEntry> entries) {
         try {
             announced.announce(entries);
         } catch (IOException e) {
-            System.err.println("What's new cannot remember the announced entries: " + e.getMessage());
+            System.err.println(message("cannotRemember", e.getMessage()));
         }
     }
 }

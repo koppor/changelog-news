@@ -65,7 +65,7 @@ public final class NewsWindow extends Application {
             // `File` and `Image` report a bad path without throwing: an exception here would exit 1, which means "Cancel".
             Image icon = new Image(new File(iconFile).toURI().toString());
             if (icon.isError()) {
-                System.err.println("What's new cannot load the icon " + iconFile + ": " + icon.getException().getMessage());
+                System.err.println(ChangelogNews.message("cannotLoadIcon", iconFile, icon.getException().getMessage()));
             } else {
                 stage.getIcons().add(icon);
             }

@@ -1,7 +1,7 @@
 ///usr/bin/env jbang "$0" "$@" ; exit $?
 //JAVA 25
 //DEPS org.junit.platform:junit-platform-console-standalone:6.1.3
-//SOURCES ../../main/java/Main.java
+//SOURCES ../../main/java/io/github/koppor/changelognews/ChangelogNews.java
 //SOURCES io/github/koppor/changelognews/AnnouncedEntriesTest.java
 //SOURCES io/github/koppor/changelognews/ChangelogNewsTest.java
 //SOURCES io/github/koppor/changelognews/ChangelogParserTest.java
