@@ -11,6 +11,7 @@ Changes collect under *Unreleased* until the next morning's automatic release tu
 ### Added
 
 - `--icon <file>` shows the icon of the program that is about to start in the window and the taskbar.
+- `--help` lists the options. An unknown option prints that list instead of the news, still exiting with 0.
 
 ### Changed
 

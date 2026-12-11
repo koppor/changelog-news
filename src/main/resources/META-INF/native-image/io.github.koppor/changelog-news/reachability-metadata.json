@@ -691,6 +691,23 @@
       ]
     },
     {
+      "type": "io.github.koppor.changelognews.ChangelogNews",
+      "fields": [
+        {
+          "name": "icon"
+        },
+        {
+          "name": "stdout"
+        }
+      ],
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
       "type": "io.github.koppor.changelognews.NewsWindow",
       "methods": [
         {
@@ -1061,6 +1078,15 @@
       "type": "javafx.stage.Window"
     },
     {
+      "type": "org.aesh.command.internal.InternalCommandMetadataRegistry",
+      "methods": [
+        {
+          "name": "<init>",
+          "parameterTypes": []
+        }
+      ]
+    },
+    {
       "type": "sun.security.provider.MD5",
       "methods": [
         {
@@ -1100,6 +1126,9 @@
     }
   ],
   "resources": [
+    {
+      "glob": "META-INF/aesh/registry"
+    },
     {
       "glob": "META-INF/services/java.time.zone.ZoneRulesProvider"
     },
