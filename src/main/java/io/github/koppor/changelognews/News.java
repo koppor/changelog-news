@@ -38,9 +38,9 @@ record News(List<AttributedEntry> items) {
     static String groupTitle(Contributor contributor) {
         return switch (contributor) {
             case Contributor.Other other ->
-                    "Changes by " + other.name();
+                    Message.CHANGES_BY.format(other.name());
             case Contributor.Me _ ->
-                    "Changes by me";
+                    Message.CHANGES_BY_ME.format();
         };
     }
 
