@@ -33,6 +33,7 @@ jbang asks once whether to trust the catalog.
 ## How it works
 
 - **What is new** is decided by the entries shown before, not by a commit range. They are kept in `whats-new-announced.tsv` inside the checkout's git directory, so nothing is shown twice and nothing is missed. An entry is known by its text: a release that moves entries from *Unreleased* into its own section does not make them news again.
+  Other tools may read and add to this file, so an entry read there is not shown here again (ContextSwitcher's in-app *What's new* does): one entry per line, release, heading and text separated by tabs, the text last with continuation lines joined by a space. Replace the file in one step (write a temporary file, then rename) and keep the lines already in it.
 - **Who wrote an entry** is the author of the commit that first added it. A later rewording or link fix by someone else keeps the original author. Entries first committed under the checkout's `user.email` are yours.
 
 ## Development
