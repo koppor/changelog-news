@@ -28,6 +28,7 @@ Text { -fx-fill: -fx-text-background-color; }
 .h3 { -fx-font-size: 1.5em; -fx-font-weight: bold; }
 .h4 { -fx-font-size: 1.2em; }
 .bold { -fx-font-weight: bold; }
+.italic { -fx-font-style: italic; }
 .text-muted { -fx-text-fill: derive(-fx-text-background-color, 45%); }
 .font-monospace { -fx-font-family: monospace; }
 

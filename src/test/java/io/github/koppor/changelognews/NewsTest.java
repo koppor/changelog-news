@@ -33,4 +33,11 @@ class NewsTest {
 
         assertEquals("Changes by Alice\n• added\n\nChanges by me\n• Bold start, Ctrl + W.", news.asPlainText());
     }
+
+    @Test
+    void plainTextDropsItalicAsterisksOnly() {
+        ChangelogEntry entry = new ChangelogEntry("Unreleased", "Changed", "Group *Due today* after *Overdue*, 2 * 3 * 4, `*.java` and `*.css`.");
+
+        assertEquals("Changes by me\n• Group Due today after Overdue, 2 * 3 * 4, `*.java` and `*.css`.", new News(List.of(new AttributedEntry(ME, entry))).asPlainText());
+    }
 }

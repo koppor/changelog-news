@@ -5,12 +5,16 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.SequencedMap;
 import java.util.StringJoiner;
+import java.util.regex.Pattern;
 
 /// The changelog entries not seen yet, grouped for display by who wrote them.
 record News(List<AttributedEntry> items) {
 
     /// Every other contributor as they first appear, then me: what others did is the news, my own entries I know.
     private static final Comparator<Contributor> OTHERS_FIRST = Comparator.comparing(contributor -> contributor instanceof Contributor.Me);
+
+    /// Code spans match first, so that an asterisk inside one is kept.
+    private static final Pattern CODE_OR_ITALIC = Pattern.compile("(?<code>`[^`]+`)|" + InlineMarkdown.ITALIC);
 
     News {
         items = List.copyOf(items);
@@ -57,6 +61,7 @@ record News(List<AttributedEntry> items) {
     }
 
     private static String plain(String text) {
-        return text.replace("**", "").replace("<kbd>", "").replace("</kbd>", "");
+        String unemphasized = CODE_OR_ITALIC.matcher(text.replace("**", "")).replaceAll("${code}${italic}");
+        return unemphasized.replace("<kbd>", "").replace("</kbd>", "");
     }
 }
