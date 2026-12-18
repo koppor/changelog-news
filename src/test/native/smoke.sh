@@ -15,7 +15,7 @@ printf '# Changelog\n\n## [Unreleased]\n\n### Added\n\n- First\n' > "$repo/CHANG
 git -C "$repo" add CHANGELOG.md
 git -C "$repo" commit -qm first
 (cd "$repo" && "$@" --stdout)
-printf -- '- Second with **bold**, `code` and a [link](https://example.org)\n' >> "$repo/CHANGELOG.md"
+printf -- '- Second with **bold**, *italic*, `code` and a [link](https://example.org)\n' >> "$repo/CHANGELOG.md"
 git -C "$repo" commit -qam second
 status=0
 xvfb-run -a bash -c '

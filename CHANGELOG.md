@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 Versions are release dates ([CalVer](https://calver.org/), `YYYY-MM-DD`), tagged `v<date>` on GitHub.
 Changes collect under *Unreleased* until the next morning's automatic release turns them into that day's version.
 
+## [2026-12-18] - 2026-12-18
+
+### Fixed
+
+- Text in single asterisks is shown in *italics* instead of with the asterisks.
+
 ## [2026-12-12] - 2026-12-12
 
 ### Added
@@ -32,5 +38,6 @@ Changes collect under *Unreleased* until the next morning's automatic release tu
 
 - The window has a modern look with a slim scrollbar, following the desktop's light or dark mode.
 
+[2026-12-18]: https://github.com/koppor/changelog-news/compare/v2026-12-12...v2026-12-18
 [2026-12-12]: https://github.com/koppor/changelog-news/compare/v2026-11-30...v2026-12-12
 [2026-11-30]: https://github.com/koppor/changelog-news/commits/v2026-11-30
